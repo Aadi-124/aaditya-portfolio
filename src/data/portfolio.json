@@ -1,0 +1,392 @@
+{
+  "site": {
+    "title": "Aaditya Thakare — Full-Stack Developer | AI & RAG Applications",
+    "description": "Aaditya Thakare is a full-stack developer building AI-powered web applications, RAG assistants and modern software experiences.",
+    "url": "",
+    "socialImage": "",
+    "socialImageAlt": "",
+    "language": "en",
+    "themeColor": {
+      "light": "#F6F3EC",
+      "dark": "#0A0D14"
+    }
+  },
+  "person": {
+    "name": "Aaditya Thakare",
+    "shortName": "Aaditya",
+    "role": "Full-Stack Developer",
+    "headline": "I build AI and RAG applications.",
+    "intro": "Full-stack developer who builds AI-powered web apps — RAG chatbots and LLM assistants — with React, Node.js, Spring Boot and FastAPI. Software Developer at Kripya Solutions.",
+    "location": "India",
+    "availability": "",
+    "image": {
+      "src": "/images/profile.jpg",
+      "alt": "Portrait of Aaditya Thakare, smiling, wearing glasses and a black shirt"
+    }
+  },
+  "resume": {
+    "url": "https://drive.google.com/file/d/1GLEuqux8R-OlHZsuVyR36O2uBjAH7uAH/view?usp=drive_link",
+    "label": "Résumé",
+    "navLabel": "Résumé",
+    "download": true
+  },
+  "socials": [
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Aadi-124",
+      "display": "github.com/Aadi-124"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/in/aaditya1149",
+      "display": "linkedin.com/in/aaditya1149"
+    },
+    {
+      "label": "Email",
+      "icon": "mail",
+      "url": "mailto:aadityathakare114@gmail.com",
+      "display": "aadityathakare114@gmail.com"
+    }
+  ],
+  "ui": {
+    "skipToContent": "Skip to content",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNavLabel": "Primary"
+  },
+  "order": [
+    "about",
+    "projects",
+    "skills",
+    "experience",
+    "education",
+    "achievements",
+    "certifications",
+    "leadership",
+    "contact"
+  ],
+  "hero": {
+    "visible": true,
+    "eyebrow": "Full-Stack Developer · AI & RAG applications",
+    "actions": [
+      {
+        "label": "View projects",
+        "type": "link",
+        "href": "#projects",
+        "style": "primary"
+      },
+      {
+        "label": "Open résumé",
+        "type": "resume",
+        "style": "secondary"
+      },
+      {
+        "label": "Get in touch",
+        "type": "link",
+        "href": "#contact",
+        "style": "ghost"
+      }
+    ]
+  },
+  "about": {
+    "visible": true,
+    "navLabel": "About",
+    "eyebrow": "About",
+    "title": "Full-stack, with a focus on retrieval.",
+    "paragraphs": [
+      "I build AI-powered web apps — RAG chatbots and LLM assistants — across React, Node.js, Spring Boot and FastAPI. I'm strong in data structures and algorithms, databases and core CS fundamentals.",
+      "I'm currently a full-time Software Developer at Kripya Solutions, working on an enterprise desktop application."
+    ],
+    "facts": [
+      {
+        "label": "Focus",
+        "value": "AI & RAG applications"
+      },
+      {
+        "label": "Works with",
+        "value": "React, Node.js, Spring Boot, FastAPI"
+      },
+      {
+        "label": "Currently",
+        "value": "Software Developer, Kripya Solutions"
+      },
+      {
+        "label": "Based in",
+        "value": "India"
+      }
+    ]
+  },
+  "projects": {
+    "visible": true,
+    "navLabel": "Projects",
+    "eyebrow": "Selected work",
+    "title": "Projects",
+    "intro": "",
+    "featuredLabel": "Featured case study",
+    "problemLabel": "What it solves",
+    "builtLabel": "What I built",
+    "highlightsLabel": "Highlights",
+    "stackLabel": "Stack",
+    "footnote": "More experiments and code on GitHub.",
+    "footnoteLink": {
+      "label": "github.com/Aadi-124",
+      "url": "https://github.com/Aadi-124"
+    },
+    "items": [
+      {
+        "slug": "documind",
+        "title": "DocuMind",
+        "kind": "RAG document assistant",
+        "status": "Built",
+        "featured": true,
+        "summary": "A document assistant where users upload files and ask questions answered from their content.",
+        "problem": "Finding an answer buried in your own documents, without sending them to a third-party service. Answers come with citations back to the exact page, slide or sheet.",
+        "built": "A retrieval pipeline that embeds uploaded files with nomic-embed-text, stores vectors in PostgreSQL with pgvector, and answers questions through a local LLM served by Ollama, so no data leaves the machine.",
+        "highlights": [
+          "Supports 35+ file types",
+          "Page, slide and sheet citations on every answer",
+          "Runs fully locally: nomic-embed-text embeddings and a local LLM"
+        ],
+        "stack": [
+          "React (Vite)",
+          "FastAPI",
+          "Ollama",
+          "PostgreSQL",
+          "pgvector"
+        ],
+        "image": {
+          "src": "",
+          "alt": ""
+        },
+        "links": [
+          {
+            "type": "demo",
+            "label": "Live demo",
+            "url": ""
+          },
+          {
+            "type": "repo",
+            "label": "Code on GitHub",
+            "url": "https://github.com/Aadi-124"
+          }
+        ]
+      },
+      {
+        "slug": "leave-tracker",
+        "title": "Leave Tracker",
+        "kind": "Shared team leave calendar",
+        "status": "",
+        "featured": false,
+        "summary": "A full-stack team leave calendar that shows who is out today, on a selected date, or in the coming weeks, with a month view and filters by name, team, and status.",
+        "problem": "",
+        "built": "",
+        "highlights": [
+          "JWT-authenticated REST API: employees can edit or cancel only their own leave entries, and shared responses are limited to name, team, dates, and status",
+          "Date-only handling keeps leave on the intended calendar day across time zones",
+          "Leave spanning two months verified with unit and end-to-end checks",
+          "Docker Compose for one-command startup"
+        ],
+        "stack": [
+          "React",
+          "TypeScript",
+          "Express",
+          "MongoDB",
+          "Docker"
+        ],
+        "image": {
+          "src": "",
+          "alt": ""
+        },
+        "links": [
+          {
+            "type": "demo",
+            "label": "Live demo",
+            "url": ""
+          },
+          {
+            "type": "repo",
+            "label": "Code on GitHub",
+            "url": ""
+          }
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "visible": true,
+    "navLabel": "Skills",
+    "eyebrow": "Toolkit",
+    "title": "What I work with",
+    "intro": "",
+    "groups": [
+      {
+        "name": "Generative AI",
+        "items": [
+          "RAG",
+          "LangChain",
+          "LLM APIs (Groq, Gemini, Ollama)",
+          "Embeddings",
+          "Vector search (pgvector)",
+          "AI agents"
+        ]
+      },
+      {
+        "name": "Backend",
+        "items": [
+          "Node.js",
+          "Spring Boot",
+          "FastAPI",
+          "REST APIs",
+          "JWT",
+          "WebSocket"
+        ]
+      },
+      {
+        "name": "Frontend",
+        "items": [
+          "React.js (Vite)",
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ]
+      },
+      {
+        "name": "Databases",
+        "items": [
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB"
+        ]
+      },
+      {
+        "name": "Languages",
+        "items": [
+          "Java",
+          "Python",
+          "JavaScript",
+          "TypeScript",
+          "SQL"
+        ]
+      },
+      {
+        "name": "Tools",
+        "items": [
+          "Git/GitHub",
+          "Postman",
+          "IntelliJ",
+          "VS Code"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "visible": true,
+    "navLabel": "Experience",
+    "eyebrow": "Experience",
+    "title": "Where I've worked",
+    "intro": "",
+    "items": [
+      {
+        "role": "Software Developer",
+        "company": "Kripya Solutions Pvt. Ltd.",
+        "location": "Chennai",
+        "dates": "Jan 2026 – Present",
+        "note": "Intern Jan–Jun 2026 · Full-time from Jul 2026",
+        "bullets": [
+          "Work on an enterprise desktop application using Java, SWT/JFace and Apache HOP.",
+          "Reduced application startup time by 98% (15 minutes to 15 seconds) by replacing bulk JAR bundling with class-loader-based loading."
+        ]
+      }
+    ]
+  },
+  "education": {
+    "visible": true,
+    "navLabel": "Education",
+    "eyebrow": "Education",
+    "title": "Education",
+    "intro": "",
+    "items": [
+      {
+        "degree": "B.Tech in Computer Science",
+        "institution": "SGGS Institute of Engineering and Technology",
+        "location": "Nanded",
+        "dates": "2023 – 2026",
+        "result": "CGPA 7.52"
+      },
+      {
+        "degree": "Diploma in Computer Science",
+        "institution": "Government Polytechnic",
+        "location": "Amravati",
+        "dates": "2020 – 2023",
+        "result": "91.1%"
+      }
+    ]
+  },
+  "achievements": {
+    "visible": true,
+    "navLabel": "Achievements",
+    "eyebrow": "Results",
+    "title": "Achievements",
+    "intro": "",
+    "items": [
+      {
+        "metric": "98%",
+        "title": "Faster application startup",
+        "detail": "15 minutes → 15 seconds"
+      },
+      {
+        "metric": "35+",
+        "title": "File types supported",
+        "detail": "Across document workflows in DocuMind"
+      },
+      {
+        "metric": "40%",
+        "title": "More student participation",
+        "detail": "Through student leadership at SPARK"
+      }
+    ]
+  },
+  "certifications": {
+    "visible": true,
+    "navLabel": "Certifications",
+    "eyebrow": "Certifications",
+    "title": "Certifications",
+    "intro": "",
+    "items": []
+  },
+  "leadership": {
+    "visible": true,
+    "navLabel": "Leadership",
+    "eyebrow": "Leadership",
+    "title": "Leadership",
+    "intro": "",
+    "items": [
+      {
+        "role": "Vice President",
+        "organization": "SPARK (Society for Programming and Research Knowledge)",
+        "institution": "SGGS Nanded",
+        "dates": "",
+        "details": "Led a core team of 5+ and 30+ volunteers; grew student participation by 40%."
+      }
+    ]
+  },
+  "contact": {
+    "visible": true,
+    "navLabel": "Contact",
+    "eyebrow": "Contact",
+    "title": "Let's build something useful.",
+    "intro": "Interested in software, AI applications or a role? Email is the fastest way to reach me.",
+    "email": "aadityathakare114@gmail.com",
+    "emailLabel": "Email me",
+    "locationLabel": "Location",
+    "elsewhereLabel": "Elsewhere"
+  },
+  "footer": {
+    "text": "© 2026 Aaditya Thakare. Designed and built by me.",
+    "backToTop": "Back to top"
+  }
+}

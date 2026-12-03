@@ -1,0 +1,2 @@
+Replace this file with your actual resume PDF and name it resume.pdf.
+The hero button links to /resume.pdf.

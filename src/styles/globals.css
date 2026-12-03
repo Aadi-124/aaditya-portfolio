@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Theme tokens (space-separated RGB so Tailwind can add opacity) ---------- */
+:root,
+:root[data-theme='light'] {
+  --bg: 246 243 236;
+  --surface: 252 250 246;
+  --ink: 20 22 28;
+  --muted: 87 92 105;
+  --line: 20 22 28;
+  --accent: 47 82 224;
+  --accent-ink: 255 255 255;
+  --shadow: 20 22 28;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: 10 13 20;
+  --surface: 17 21 31;
+  --ink: 232 235 242;
+  --muted: 154 163 181;
+  --line: 170 190 255;
+  --accent: 122 167 255;
+  --accent-ink: 10 13 20;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3 { @apply font-display font-normal; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  section[id] { scroll-margin-top: 4.5rem; }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection { background: rgb(var(--accent) / 0.25); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[72rem] px-5 sm:px-8; }
+  .mono-label { @apply font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted; }
+
+  .btn {
+    @apply inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { @apply bg-ink text-bg; }
+  .btn-primary:hover { @apply bg-accent text-accent-ink; }
+  .btn-secondary { @apply border border-ink/25 text-ink; }
+  .btn-secondary:hover { @apply border-ink bg-ink/5; }
+  .btn-ghost { @apply px-2 text-muted underline decoration-ink/25 underline-offset-4; }
+  .btn-ghost:hover { @apply text-ink decoration-accent; }
+  .btn-sm { @apply h-9 px-4 text-[0.8rem]; }
+
+  .panel {
+    @apply rounded-2xl border border-line/15 bg-surface/70;
+  }
+  /* Subtle hover depth for cards */
+  .lift {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+    border-color: rgb(var(--accent) / 0.45);
+    box-shadow: 0 18px 36px -22px rgb(var(--shadow) / 0.45);
+  }
+  .tag { @apply rounded-md border border-line/15 px-2 py-1 font-mono text-[0.72rem] text-muted; }
+  .text-link { @apply inline-flex items-center gap-1 underline decoration-ink/25 underline-offset-4; }
+  .text-link:hover { @apply text-accent decoration-accent; }
+}
+
+/* ---------- Hero backdrop ---------- */
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(var(--line) / 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+/* ---------- Retrieval scene: layered documents, linked nodes, soft light ---------- */
+.scene {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.scene-light {
+  position: absolute;
+  inset: 6%;
+  background: radial-gradient(closest-side, rgb(var(--accent) / 0.2), transparent 72%);
+}
+.scene-stage { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 38%; }
+.scene-rig { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.scene-tilt {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-38deg);
+  animation: scene-sway 14s ease-in-out infinite alternate;
+}
+@keyframes scene-sway {
+  from { transform: rotateX(58deg) rotateZ(-41deg); }
+  to   { transform: rotateX(58deg) rotateZ(-35deg); }
+}
+.doc {
+  position: absolute;
+  left: -27cqw;
+  top: -35cqw;
+  width: 54cqw;
+  height: 70cqw;
+  border-radius: 3cqw;
+  border: 1px solid rgb(var(--line) / 0.28);
+  background: linear-gradient(160deg, rgb(var(--surface) / 0.92), rgb(var(--surface) / 0.6));
+  box-shadow: 0 3cqw 5cqw -3cqw rgb(var(--shadow) / 0.35);
+  transform: translateZ(var(--z));
+  animation: doc-bob 8s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes doc-bob {
+  0%, 100% { translate: 0 0 0; }
+  50% { translate: 0 0 1.6cqw; }
+}
+.doc-lines { position: absolute; inset: 7cqw 6cqw; display: grid; align-content: start; gap: 2.6cqw; }
+.doc-lines i { display: block; height: 1.3cqw; border-radius: 1cqw; background: rgb(var(--ink) / 0.13); }
+.doc-lines i.title { height: 2.2cqw; width: 45%; background: rgb(var(--ink) / 0.24); margin-bottom: 1.5cqw; }
+.doc-lines i.hit {
+  background: rgb(var(--accent));
+  box-shadow: 0 0 3cqw rgb(var(--accent) / 0.55);
+}
+.doc-top-light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 60% 45% at 30% 20%, rgb(var(--accent) / 0.16), transparent 70%);
+}
+.graph { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.graph-plane { position: absolute; left: -27cqw; top: -35cqw; width: 54cqw; height: 70cqw; transform: translateZ(40cqw); overflow: visible; }
+.graph-plane line { stroke: rgb(var(--accent)); stroke-width: 0.35; stroke-dasharray: 1.2 1.2; opacity: 0.75; }
+.node {
+  position: absolute;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  margin: -1.7cqw 0 0 -1.7cqw;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  box-shadow: 0 0 0 1.2cqw rgb(var(--accent) / 0.18), 0 0 4cqw rgb(var(--accent) / 0.5);
+  transform: translateZ(40cqw);
+}
+.node.quiet { background: rgb(var(--surface)); border: 1px solid rgb(var(--accent)); box-shadow: 0 0 0 1cqw rgb(var(--accent) / 0.1); }
+.stem {
+  position: absolute;
+  width: 0.35cqw;
+  background: linear-gradient(to bottom, rgb(var(--accent) / 0.9), rgb(var(--accent) / 0.1));
+  transform-origin: 0 0;
+}
+.scene[data-paused='true'] *, .scene[data-paused='true'] { animation-play-state: paused; }
+
+@media (max-width: 1023px) {
+  .scene { max-width: 24rem; }
+}
