@@ -22,7 +22,7 @@ export function Hero() {
             {person.name}
           </motion.h1>
           {person.headline && (
-            <motion.p className="mt-5 font-display text-3xl italic leading-tight text-accent sm:text-4xl" {...rise(2)}>
+            <motion.p className="mt-5 font-display text-3xl font-medium leading-tight text-accent sm:text-4xl" {...rise(2)}>
               {person.headline}
             </motion.p>
           )}

@@ -54,8 +54,8 @@ export const site = {
   socialImageAlt: text(data.site?.socialImageAlt),
   language: text(data.site?.language) ?? 'en',
   themeColor: {
-    light: text(data.site?.themeColor?.light) ?? '#F6F3EC',
-    dark: text(data.site?.themeColor?.dark) ?? '#0A0D14',
+    light: text(data.site?.themeColor?.light) ?? '#FAF6F0',
+    dark: text(data.site?.themeColor?.dark) ?? '#000000',
   },
 };
 

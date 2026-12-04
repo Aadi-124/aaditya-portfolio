@@ -5,27 +5,30 @@
 /* ---------- Theme tokens (space-separated RGB so Tailwind can add opacity) ---------- */
 :root,
 :root[data-theme='light'] {
-  --bg: 246 243 236;
+  --bg: 250 246 240;
   --surface: 252 250 246;
   --ink: 20 22 28;
   --muted: 87 92 105;
   --line: 20 22 28;
-  --accent: 47 82 224;
+  --accent: 214 59 31;
   --accent-ink: 255 255 255;
   --shadow: 20 22 28;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: 10 13 20;
-  --surface: 17 21 31;
-  --ink: 232 235 242;
-  --muted: 154 163 181;
-  --line: 170 190 255;
-  --accent: 122 167 255;
-  --accent-ink: 10 13 20;
+  --bg: 0 0 0; /* true AMOLED black */
+  --surface: 9 9 12;
+  --ink: 245 246 250;
+  --muted: 150 156 172;
+  --line: 255 190 160;
+  --accent: 255 138 76; /* sunset orange */
+  --accent2: 244 63 150; /* hot magenta */
+  --accent-ink: 0 0 0;
   --shadow: 0 0 0;
   color-scheme: dark;
 }
+:root,
+:root[data-theme='light'] { --accent2: 190 24 93; }
 
 @layer base {
   html {
@@ -36,7 +39,27 @@
     @apply bg-bg font-sans text-ink antialiased;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
-  h1, h2, h3 { @apply font-display font-normal; text-wrap: balance; }
+  h1, h2, h3 { @apply font-display font-semibold tracking-tight; text-wrap: balance; }
+  h1 {
+    background: linear-gradient(120deg, rgb(var(--ink)) 40%, rgb(var(--accent)) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  :root[data-theme='dark'] h1 {
+    background-image: linear-gradient(120deg, #fff 30%, rgb(var(--accent)) 70%, rgb(var(--accent2)));
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(40rem 28rem at 85% -5%, rgb(var(--accent) / 0.10), transparent 70%),
+      radial-gradient(34rem 26rem at -5% 45%, rgb(var(--accent2) / 0.08), transparent 70%);
+  }
+  :root[data-theme='dark'] body::before {
+    background:
+      radial-gradient(40rem 28rem at 85% -5%, rgb(var(--accent) / 0.14), transparent 70%),
+      radial-gradient(34rem 26rem at -5% 45%, rgb(var(--accent2) / 0.12), transparent 70%);
+  }
+  :root[data-theme='dark'] ::-webkit-scrollbar-track { background: #000; }
+  :root[data-theme='dark'] ::-webkit-scrollbar-thumb { background: #1c1c24; border-radius: 6px; }
   p { text-wrap: pretty; }
   section[id] { scroll-margin-top: 4.5rem; }
   :focus-visible {
@@ -61,6 +84,12 @@
   }
   .btn:active { transform: translateY(1px); }
   .btn-primary { @apply bg-ink text-bg; }
+  :root[data-theme='dark'] .btn-primary {
+    background: linear-gradient(120deg, rgb(var(--accent)), rgb(var(--accent2)));
+    color: #000;
+    box-shadow: 0 0 24px -6px rgb(var(--accent) / 0.6);
+  }
+  :root[data-theme='dark'] .btn-primary:hover { filter: brightness(1.12); box-shadow: 0 0 34px -4px rgb(var(--accent2) / 0.7); }
   .btn-primary:hover { @apply bg-accent text-accent-ink; }
   .btn-secondary { @apply border border-ink/25 text-ink; }
   .btn-secondary:hover { @apply border-ink bg-ink/5; }
@@ -71,6 +100,11 @@
   .panel {
     @apply rounded-2xl border border-line/15 bg-surface/70;
   }
+  :root[data-theme='dark'] .panel {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.01) 60%), rgb(var(--surface));
+    border-color: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
   /* Subtle hover depth for cards */
   .lift {
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
@@ -79,6 +113,9 @@
     transform: translateY(-3px);
     border-color: rgb(var(--accent) / 0.45);
     box-shadow: 0 18px 36px -22px rgb(var(--shadow) / 0.45);
+  }
+  :root[data-theme='dark'] .lift:hover {
+    box-shadow: 0 0 0 1px rgb(var(--accent) / 0.25), 0 0 32px -6px rgb(var(--accent) / 0.35);
   }
   .tag { @apply rounded-md border border-line/15 px-2 py-1 font-mono text-[0.72rem] text-muted; }
   .text-link { @apply inline-flex items-center gap-1 underline decoration-ink/25 underline-offset-4; }
